@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Laporan Dokumentasi - Aplikasi Pembayaran Listrik</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                line-height: 1.8;
+                color: #333;
+                background: #f5f5f5;
+            }
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+                background: white;
+                padding: 40px 60px;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            }
+            .header {
+                text-align: center;
+                border-bottom: 3px solid #3498db;
+                padding-bottom: 30px;
+                margin-bottom: 40px;
+            }
+            .header h1 {
+                color: #2c3e50;
+                font-size: 28px;
+                margin-bottom: 10px;
+            }
+            .header h2 {
+                color: #7f8c8d;
+                font-size: 18px;
+                font-weight: normal;
+            }
+            .header .logo {
+                font-size: 50px;
+                margin-bottom: 15px;
+            }
+            h2 {
+                color: #2c3e50;
+                font-size: 22px;
+                margin-top: 35px;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid #ecf0f1;
+            }
+            h3 {
+                color: #34495e;
+                font-size: 18px;
+                margin-top: 25px;
+                margin-bottom: 15px;
+            }
+            p {
+                margin-bottom: 15px;
+                text-align: justify;
+            }
+            ul,
+            ol {
+                margin-left: 25px;
+                margin-bottom: 20px;
+            }
+            li {
+                margin-bottom: 8px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+            table th,
+            table td {
+                border: 1px solid #ddd;
+                padding: 12px;
+                text-align: left;
+            }
+            table th {
+                background-color: #3498db;
+                color: white;
+            }
+            table tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .tech-badge {
+                display: inline-block;
+                background: #3498db;
+                color: white;
+                padding: 5px 15px;
+                border-radius: 20px;
+                margin: 5px;
+                font-size: 14px;
+            }
+            .tech-badge.green {
+                background: #27ae60;
+            }
+            .tech-badge.orange {
+                background: #f39c12;
+            }
+            .tech-badge.purple {
+                background: #9b59b6;
+            }
+            .tech-badge.red {
+                background: #e74c3c;
+            }
+            .flowchart {
+                background: #f8f9fa;
+                border: 1px solid #dee2e6;
+                border-radius: 10px;
+                padding: 20px;
+                margin: 20px 0;
+                text-align: center;
+            }
+            .flow-box {
+                display: inline-block;
+                background: #3498db;
+                color: white;
+                padding: 10px 20px;
+                border-radius: 5px;
+                margin: 5px;
+            }
+            .flow-box.start {
+                background: #27ae60;
+                border-radius: 20px;
+            }
+            .flow-box.end {
+                background: #e74c3c;
+                border-radius: 20px;
+            }
+            .flow-box.process {
+                background: #3498db;
+            }
+            .flow-box.decision {
+                background: #f39c12;
+                transform: rotate(0deg);
+            }
+            .flow-arrow {
+                display: inline-block;
+                font-size: 20px;
+                color: #7f8c8d;
+                margin: 0 5px;
+            }
+            .code-block {
+                background: #2c3e50;
+                color: #ecf0f1;
+                padding: 15px;
+                border-radius: 5px;
+                font-family: "Courier New", monospace;
+                font-size: 14px;
+                overflow-x: auto;
+                margin: 15px 0;
+            }
+            .highlight {
+                background: #fff3cd;
+                padding: 15px;
+                border-left: 4px solid #f39c12;
+                margin: 15px 0;
+            }
+            .info-box {
+                background: #d1ecf1;
+                padding: 15px;
+                border-left: 4px solid #17a2b8;
+                margin: 15px 0;
+            }
+            .footer {
+                text-align: center;
+                margin-top: 50px;
+                padding-top: 20px;
+                border-top: 2px solid #ecf0f1;
+                color: #7f8c8d;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+            @media print {
+                .container {
+                    box-shadow: none;
+                    padding: 20px;
+                }
+                .no-print {
+                    display: none;
+                }
+            }
+            .btn-download {
+                display: inline-block;
+                background: #27ae60;
+                color: white;
+                padding: 15px 30px;
+                border-radius: 5px;
+                text-decoration: none;
+                font-size: 16px;
+                margin: 20px 0;
+            }
+            .btn-download:hover {
+                background: #219a52;
+            }
+            .erd-diagram {
+                background: #fff;
+                border: 2px solid #3498db;
+                border-radius: 10px;
+                padding: 20px;
+                margin: 20px 0;
+            }
+            .erd-table {
+                display: inline-block;
+                background: #ecf0f1;
+                border: 2px solid #3498db;
+                border-radius: 5px;
+                margin: 10px;
+                min-width: 150px;
+                vertical-align: top;
+            }
+            .erd-table-header {
+                background: #3498db;
+                color: white;
+                padding: 10px;
+                font-weight: bold;
+                text-align: center;
+            }
+            .erd-table-body {
+                padding: 10px;
+                font-size: 12px;
+            }
+            .erd-table-body div {
+                padding: 3px 0;
+                border-bottom: 1px solid #ddd;
+            }
+            .erd-table-body div:last-child {
+                border-bottom: none;
+            }
+            .pk {
+                color: #e74c3c;
+                font-weight: bold;
+            }
+            .fk {
+                color: #3498db;
+                font-style: italic;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">⚡</div>
+                <h1>DOKUMENTASI APLIKASI PEMBAYARAN LISTRIK</h1>
+                <h2>Laporan Teknis dan Panduan Penggunaan</h2>
+                <p style="margin-top: 15px; color: #95a5a6">
+                    Dibuat: Februari 2026
+                </p>
+            </div>
+
+            <div class="no-print" style="text-align: center">
+                <button onclick="window.print()" class="btn-download">
+                    📥 Download / Print PDF
+                </button>
+            </div>
+
+            <!-- Daftar Isi -->
+            <h2>📋 Daftar Isi</h2>
+            <ol>
+                <li><a href="#pendahuluan">Pendahuluan</a></li>
+                <li><a href="#teknologi">Teknologi yang Digunakan</a></li>
+                <li><a href="#arsitektur">Arsitektur Sistem</a></li>
+                <li><a href="#database">Struktur Database</a></li>
+                <li><a href="#fitur">Fitur Aplikasi</a></li>
+                <li><a href="#alur">Alur Sistem</a></li>
+                <li><a href="#instalasi">Panduan Instalasi</a></li>
+                <li><a href="#penggunaan">Panduan Penggunaan</a></li>
+            </ol>
+
+            <!-- 1. Pendahuluan -->
+            <h2 id="pendahuluan">1. Pendahuluan</h2>
+            <p>
+                <strong>Aplikasi Pembayaran Listrik</strong> adalah sistem
+                informasi berbasis web yang dirancang untuk mengelola pembayaran
+                tagihan listrik pelanggan. Aplikasi ini memungkinkan petugas
+                untuk mencatat penggunaan listrik, menghitung tagihan secara
+                otomatis, dan memproses pembayaran dengan efisien.
+            </p>
+
+            <div class="highlight">
+                <strong>Tujuan Aplikasi:</strong>
+                <ul>
+                    <li>Mempermudah pencatatan penggunaan listrik pelanggan</li>
+                    <li>
+                        Menghitung tagihan listrik secara otomatis berdasarkan
+                        tarif
+                    </li>
+                    <li>Memproses dan menyimpan data pembayaran</li>
+                    <li>Menyediakan bukti pembayaran yang dapat dicetak</li>
+                </ul>
+            </div>
+
+            <!-- 2. Teknologi -->
+            <h2 id="teknologi">2. Teknologi yang Digunakan</h2>
+
+            <h3>2.1 Backend (Server-Side)</h3>
+            <p>
+                <span class="tech-badge red">Laravel 12</span>
+                <span class="tech-badge purple">PHP 8.2</span>
+            </p>
+            <p>
+                <strong>Laravel</strong> adalah framework PHP yang digunakan
+                untuk membangun aplikasi web. Laravel menyediakan fitur-fitur
+                seperti:
+            </p>
+            <ul>
+                <li>
+                    <strong>Eloquent ORM</strong> - Untuk interaksi dengan
+                    database secara mudah
+                </li>
+                <li>
+                    <strong>Blade Template Engine</strong> - Untuk membuat
+                    tampilan HTML dinamis
+                </li>
+                <li>
+                    <strong>Authentication</strong> - Sistem login/logout yang
+                    aman
+                </li>
+                <li>
+                    <strong>Migration</strong> - Untuk manajemen struktur
+                    database
+                </li>
+                <li>
+                    <strong>Routing</strong> - Untuk mengatur URL dan controller
+                </li>
+            </ul>
+
+            <h3>2.2 Frontend (Client-Side)</h3>
+            <p>
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge green">CSS3</span>
+                <span class="tech-badge orange">JavaScript</span>
+            </p>
+            <p>
+                Tampilan aplikasi menggunakan <strong>HTML5</strong> dan
+                <strong>CSS3</strong> native untuk membuat antarmuka yang
+                responsif dan mudah digunakan tanpa memerlukan framework CSS
+                eksternal.
+            </p>
+
+            <h3>2.3 Database</h3>
+            <p>
+                <span class="tech-badge purple">SQLite</span>
+            </p>
+            <p>
+                <strong>SQLite</strong> adalah database ringan yang tersimpan
+                dalam satu file. Cocok untuk aplikasi skala kecil hingga
+                menengah. Database dapat dengan mudah diganti ke MySQL atau
+                PostgreSQL untuk skala yang lebih besar.
+            </p>
+
+            <h3>2.4 Authentication</h3>
+            <p>
+                <span class="tech-badge green">Laravel Breeze</span>
+            </p>
+            <p>
+                <strong>Laravel Breeze</strong> menyediakan sistem autentikasi
+                lengkap termasuk: login, registrasi, reset password, dan
+                verifikasi email.
+            </p>
+
+            <!-- 3. Arsitektur -->
+            <h2 id="arsitektur">3. Arsitektur Sistem</h2>
+
+            <h3>3.1 Pola MVC (Model-View-Controller)</h3>
+            <p>Aplikasi ini menggunakan pola arsitektur MVC yang memisahkan:</p>
+
+            <table>
+                <tr>
+                    <th>Komponen</th>
+                    <th>Lokasi</th>
+                    <th>Fungsi</th>
+                </tr>
+                <tr>
+                    <td><strong>Model</strong></td>
+                    <td>app/Models/</td>
+                    <td>
+                        Mengelola data dan logika bisnis (interaksi dengan
+                        database)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>View</strong></td>
+                    <td>resources/views/</td>
+                    <td>Menampilkan data ke pengguna (tampilan HTML)</td>
+                </tr>
+                <tr>
+                    <td><strong>Controller</strong></td>
+                    <td>app/Http/Controllers/</td>
+                    <td>
+                        Menghubungkan Model dan View, mengatur logika aplikasi
+                    </td>
+                </tr>
+            </table>
+
+            <h3>3.2 Struktur Folder Penting</h3>
+            <div class="code-block">
+                Aplikasi-Pembayaran-Listrik/ ├── app/ │ ├── Http/Controllers/ #
+                Controller untuk logika │ └── Models/ # Model untuk data ├──
+                database/ │ ├── migrations/ # Struktur tabel database │ └──
+                seeders/ # Data awal ├── resources/views/ # Tampilan Blade ├──
+                routes/web.php # Definisi URL └── public/ # File yang bisa
+                diakses publik
+            </div>
+
+            <!-- 4. Database -->
+            <h2 id="database">4. Struktur Database</h2>
+
+            <h3>4.1 Entity Relationship Diagram (ERD)</h3>
+            <div class="erd-diagram">
+                <div class="erd-table">
+                    <div class="erd-table-header">level</div>
+                    <div class="erd-table-body">
+                        <div><span class="pk">PK</span> id_level</div>
+                        <div>nama_level</div>
+                    </div>
+                </div>
+
+                <div class="erd-table">
+                    <div class="erd-table-header">admin</div>
+                    <div class="erd-table-body">
+                        <div><span class="pk">PK</span> id_user</div>
+                        <div>username</div>
+                        <div>password</div>
+                        <div>nama_admin</div>
+                        <div><span class="fk">FK</span> id_level</div>
+                    </div>
+                </div>
+
+                <div class="erd-table">
+                    <div class="erd-table-header">tarif</div>
+                    <div class="erd-table-body">
+                        <div><span class="pk">PK</span> id_tarif</div>
+                        <div>daya</div>
+                        <div>tarifperkwh</div>
+                    </div>
+                </div>
+
+                <div class="erd-table">
+                    <div class="erd-table-header">pelanggan</div>
+                    <div class="erd-table-body">
+                        <div><span class="pk">PK</span> id_pelanggan</div>
+                        <div>username</div>
+                        <div>password</div>
+                        <div>nomor_kwh</div>
+                        <div>nama_pelanggan</div>
+                        <div>alamat</div>
+                        <div><span class="fk">FK</span> id_tarif</div>
+                    </div>
+                </div>
+
+                <div class="erd-table">
+                    <div class="erd-table-header">penggunaan</div>
+                    <div class="erd-table-body">
+                        <div><span class="pk">PK</span> id_penggunaan</div>
+                        <div><span class="fk">FK</span> id_pelanggan</div>
+                        <div>bulan</div>
+                        <div>tahun</div>
+                        <div>meter_awal</div>
+                        <div>meter_akhir</div>
+                    </div>
+                </div>
+
+                <div class="erd-table">
+                    <div class="erd-table-header">tagihan</div>
+                    <div class="erd-table-body">
+                        <div><span class="pk">PK</span> id_tagihan</div>
+                        <div><span class="fk">FK</span> id_penggunaan</div>
+                        <div><span class="fk">FK</span> id_pelanggan</div>
+                        <div>bulan</div>
+                        <div>tahun</div>
+                        <div>jumlah_meter</div>
+                        <div>status</div>
+                    </div>
+                </div>
+
+                <div class="erd-table">
+                    <div class="erd-table-header">pembayaran</div>
+                    <div class="erd-table-body">
+                        <div><span class="pk">PK</span> id_pembayaran</div>
+                        <div><span class="fk">FK</span> id_tagihan</div>
+                        <div><span class="fk">FK</span> id_pelanggan</div>
+                        <div>tanggal_pembayaran</div>
+                        <div>bulan_bayar</div>
+                        <div>biaya_admin</div>
+                        <div>total_bayar</div>
+                        <div><span class="fk">FK</span> id_user</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>4.2 Penjelasan Tabel</h3>
+            <table>
+                <tr>
+                    <th>Tabel</th>
+                    <th>Deskripsi</th>
+                </tr>
+                <tr>
+                    <td><strong>level</strong></td>
+                    <td>Menyimpan level/role pengguna (Admin, Petugas)</td>
+                </tr>
+                <tr>
+                    <td><strong>admin</strong></td>
+                    <td>Data admin/petugas yang mengelola aplikasi</td>
+                </tr>
+                <tr>
+                    <td><strong>tarif</strong></td>
+                    <td>
+                        Daftar tarif listrik berdasarkan daya (450VA, 900VA,
+                        dll)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>pelanggan</strong></td>
+                    <td>Data pelanggan listrik (nama, alamat, nomor KWH)</td>
+                </tr>
+                <tr>
+                    <td><strong>penggunaan</strong></td>
+                    <td>
+                        Pencatatan meter listrik bulanan (meter awal & akhir)
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>tagihan</strong></td>
+                    <td>Tagihan yang dihasilkan dari penggunaan listrik</td>
+                </tr>
+                <tr>
+                    <td><strong>pembayaran</strong></td>
+                    <td>Riwayat pembayaran tagihan listrik</td>
+                </tr>
+            </table>
+
+            <!-- 5. Fitur -->
+            <h2 id="fitur">5. Fitur Aplikasi</h2>
+
+            <table>
+                <tr>
+                    <th>Menu</th>
+                    <th>Fitur</th>
+                    <th>Keterangan</th>
+                </tr>
+                <tr>
+                    <td><strong>Level</strong></td>
+                    <td>CRUD</td>
+                    <td>Kelola level pengguna (Admin, Petugas)</td>
+                </tr>
+                <tr>
+                    <td><strong>Tarif</strong></td>
+                    <td>CRUD</td>
+                    <td>Kelola tarif listrik per daya</td>
+                </tr>
+                <tr>
+                    <td><strong>Pelanggan</strong></td>
+                    <td>CRUD</td>
+                    <td>Kelola data pelanggan listrik</td>
+                </tr>
+                <tr>
+                    <td><strong>Penggunaan</strong></td>
+                    <td>CRUD + Auto Tagihan</td>
+                    <td>Input meter bulanan, otomatis buat tagihan</td>
+                </tr>
+                <tr>
+                    <td><strong>Tagihan</strong></td>
+                    <td>View + Detail</td>
+                    <td>Lihat daftar tagihan dan status pembayaran</td>
+                </tr>
+                <tr>
+                    <td><strong>Pembayaran</strong></td>
+                    <td>Proses + Cetak</td>
+                    <td>Proses pembayaran dan cetak bukti</td>
+                </tr>
+            </table>
+
+            <div class="info-box">
+                <strong>Catatan:</strong> CRUD = Create (Tambah), Read (Lihat),
+                Update (Edit), Delete (Hapus)
+            </div>
+
+            <!-- 6. Alur Sistem -->
+            <h2 id="alur">6. Alur Sistem</h2>
+
+            <h3>6.1 Alur Login</h3>
+            <div class="flowchart">
+                <span class="flow-box start">Mulai</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Buka Aplikasi</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Halaman Login</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box decision">Valid?</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Dashboard</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box end">Selesai</span>
+            </div>
+            <ol>
+                <li>User membuka aplikasi di browser</li>
+                <li>Sistem menampilkan halaman login</li>
+                <li>User memasukkan email dan password</li>
+                <li>Sistem memvalidasi kredensial</li>
+                <li>Jika valid, user diarahkan ke halaman utama</li>
+                <li>Jika tidak valid, tampilkan pesan error</li>
+            </ol>
+
+            <h3>6.2 Alur Pencatatan Penggunaan Listrik</h3>
+            <div class="flowchart">
+                <span class="flow-box start">Mulai</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Pilih Pelanggan</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Input Meter</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Simpan</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Auto Tagihan</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box end">Selesai</span>
+            </div>
+            <ol>
+                <li>Petugas membuka menu Penggunaan</li>
+                <li>Klik tombol "Tambah Penggunaan"</li>
+                <li>Pilih pelanggan dari dropdown</li>
+                <li>Pilih bulan dan tahun periode</li>
+                <li>Input angka meter awal dan meter akhir</li>
+                <li>Klik Simpan</li>
+                <li>
+                    Sistem otomatis membuat tagihan berdasarkan selisih meter ×
+                    tarif
+                </li>
+            </ol>
+
+            <h3>6.3 Alur Pembayaran Tagihan</h3>
+            <div class="flowchart">
+                <span class="flow-box start">Mulai</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Pilih Tagihan</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Klik Bayar</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Konfirmasi</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Simpan</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box process">Cetak Bukti</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-box end">Selesai</span>
+            </div>
+            <ol>
+                <li>Petugas membuka menu Tagihan</li>
+                <li>Pilih tagihan dengan status "Belum Bayar"</li>
+                <li>Klik tombol "Bayar"</li>
+                <li>
+                    Sistem menampilkan rincian tagihan:
+                    <ul>
+                        <li>Biaya Listrik = Jumlah kWh × Tarif per kWh</li>
+                        <li>Biaya Admin = Rp 2.500</li>
+                        <li>Total = Biaya Listrik + Biaya Admin</li>
+                    </ul>
+                </li>
+                <li>Pilih petugas yang memproses</li>
+                <li>Klik "Proses Pembayaran"</li>
+                <li>Status tagihan berubah menjadi "Lunas"</li>
+                <li>Cetak bukti pembayaran</li>
+            </ol>
+
+            <h3>6.4 Rumus Perhitungan Tagihan</h3>
+            <div class="highlight">
+                <strong>Rumus:</strong><br /><br />
+                <code>Jumlah Pemakaian = Meter Akhir - Meter Awal</code><br />
+                <code>Biaya Listrik = Jumlah Pemakaian × Tarif per kWh</code
+                ><br />
+                <code
+                    >Total Tagihan = Biaya Listrik + Biaya Admin (Rp
+                    2.500)</code
+                >
+            </div>
+
+            <p><strong>Contoh Perhitungan:</strong></p>
+            <table>
+                <tr>
+                    <td>Meter Awal</td>
+                    <td>1000 kWh</td>
+                </tr>
+                <tr>
+                    <td>Meter Akhir</td>
+                    <td>1150 kWh</td>
+                </tr>
+                <tr>
+                    <td>Jumlah Pemakaian</td>
+                    <td>150 kWh</td>
+                </tr>
+                <tr>
+                    <td>Tarif (900 VA)</td>
+                    <td>Rp 605/kWh</td>
+                </tr>
+                <tr>
+                    <td>Biaya Listrik</td>
+                    <td>150 × 605 = Rp 90.750</td>
+                </tr>
+                <tr>
+                    <td>Biaya Admin</td>
+                    <td>Rp 2.500</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Tagihan</strong></td>
+                    <td><strong>Rp 93.250</strong></td>
+                </tr>
+            </table>
+
+            <!-- 7. Instalasi -->
+            <h2 id="instalasi">7. Panduan Instalasi</h2>
+
+            <h3>7.1 Kebutuhan Sistem</h3>
+            <ul>
+                <li>PHP >= 8.2</li>
+                <li>Composer (Package Manager PHP)</li>
+                <li>Node.js >= 18 (opsional, untuk build assets)</li>
+                <li>SQLite / MySQL / PostgreSQL</li>
+            </ul>
+
+            <h3>7.2 Langkah Instalasi</h3>
+            <div class="code-block">
+                # 1. Clone atau download project cd Aplikasi-Pembayaran-Listrik
+                # 2. Install dependensi PHP composer install # 3. Copy file
+                environment copy .env.example .env # 4. Generate application key
+                php artisan key:generate # 5. Buat database SQLite echo. >
+                database/database.sqlite # 6. Jalankan migrasi database php
+                artisan migrate # 7. Isi data awal (opsional) php artisan
+                db:seed --class=DataAwalSeeder # 8. Jalankan server php artisan
+                serve # 9. Buka browser: http://127.0.0.1:8000
+            </div>
+
+            <!-- 8. Penggunaan -->
+            <h2 id="penggunaan">8. Panduan Penggunaan</h2>
+
+            <h3>8.1 Login ke Aplikasi</h3>
+            <ol>
+                <li>
+                    Buka browser dan akses <code>http://127.0.0.1:8000</code>
+                </li>
+                <li>Masukkan email dan password yang sudah terdaftar</li>
+                <li>Klik tombol "Login"</li>
+            </ol>
+
+            <h3>8.2 Menambah Data Pelanggan</h3>
+            <ol>
+                <li>Klik menu "Pelanggan"</li>
+                <li>Klik tombol "+ Tambah Pelanggan"</li>
+                <li>
+                    Isi form: Nomor KWH, Nama, Username, Password, Alamat, Tarif
+                </li>
+                <li>Klik "Simpan"</li>
+            </ol>
+
+            <h3>8.3 Mencatat Penggunaan Listrik</h3>
+            <ol>
+                <li>Klik menu "Penggunaan"</li>
+                <li>Klik "+ Tambah Penggunaan"</li>
+                <li>Pilih pelanggan, bulan, tahun</li>
+                <li>Input meter awal dan meter akhir</li>
+                <li>Klik "Simpan"</li>
+                <li>Tagihan otomatis dibuat</li>
+            </ol>
+
+            <h3>8.4 Memproses Pembayaran</h3>
+            <ol>
+                <li>Klik menu "Tagihan"</li>
+                <li>Cari tagihan dengan status "Belum Bayar"</li>
+                <li>Klik tombol "Bayar"</li>
+                <li>Periksa rincian tagihan</li>
+                <li>Pilih petugas</li>
+                <li>Klik "Proses Pembayaran"</li>
+                <li>Cetak bukti pembayaran</li>
+            </ol>
+
+            <h3>8.5 Logout</h3>
+            <ol>
+                <li>Klik tombol "Logout" di pojok kanan atas navbar</li>
+                <li>Anda akan diarahkan ke halaman login</li>
+            </ol>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p><strong>Aplikasi Pembayaran Listrik</strong></p>
+                <p>Dokumentasi Teknis v1.0</p>
+                <p>© 2026 - Dibuat dengan Laravel 12</p>
+            </div>
+        </div>
+
+        <script>
+            // Smooth scroll untuk link internal
+            document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    document
+                        .querySelector(this.getAttribute("href"))
+                        .scrollIntoView({
+                            behavior: "smooth",
+                        });
+                });
+            });
+        </script>
+    </body>
+</html>
